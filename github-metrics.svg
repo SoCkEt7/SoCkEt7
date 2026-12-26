@@ -633,7 +633,7 @@
 
       <!-- TypeScript -->
       <g transform="translate(0, 26)">
-        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="400" fill="#cbd5e1">TypeScript / JS (Linda Agent, ASCILINE)</text>
+        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="400" fill="#cbd5e1">TypeScript / JS (GNOME extensions, Web UIs)</text>
         <text x="340" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="500" fill="#7dd3fc" text-anchor="end">28%</text>
         <rect x="0" y="16" width="340" height="5" rx="1.5" fill="#0b101c"/>
         <rect x="0" y="16" width="95" height="5" rx="1.5" fill="#7dd3fc"/>
@@ -641,7 +641,7 @@
 
       <!-- Python -->
       <g transform="translate(0, 52)">
-        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="400" fill="#cbd5e1">Python (OWASP MCP, RAG, AI Defense)</text>
+        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="400" fill="#cbd5e1">Python (TUI tooling, AI &amp; security R&amp;D)</text>
         <text x="340" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end">18%</text>
         <rect x="0" y="16" width="340" height="5" rx="1.5" fill="#0b101c"/>
         <rect x="0" y="16" width="61" height="5" rx="1.5" fill="#94a3b8"/>
@@ -649,7 +649,7 @@
 
       <!-- C / C++ -->
       <g transform="translate(0, 78)">
-        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="400" fill="#cbd5e1">C / C++ (Hydra kernel, low-level binaries)</text>
+        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="400" fill="#cbd5e1">C / C++ &amp; Kotlin (Android NDK, audio &amp; systems)</text>
         <text x="340" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end">12%</text>
         <rect x="0" y="16" width="340" height="5" rx="1.5" fill="#0b101c"/>
         <rect x="0" y="16" width="41" height="5" rx="1.5" fill="#94a3b8"/>
@@ -657,7 +657,7 @@
 
       <!-- Shell -->
       <g transform="translate(0, 104)">
-        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="400" fill="#94a3b8">Shell &amp; Zero-Trust Linux Hardening</text>
+        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="400" fill="#94a3b8">Shell &amp; Linux Desktop / Hardening</text>
         <text x="340" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end">7%</text>
         <rect x="0" y="16" width="340" height="5" rx="1.5" fill="#0b101c"/>
         <rect x="0" y="16" width="24" height="5" rx="1.5" fill="#64748b"/>

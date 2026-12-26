@@ -246,6 +246,31 @@ def update_sponsors_svg(metrics):
     return write_xml_if_changed(SPONSORS_SVG_PATH, original, updated)
 
 
+def bump_svg_version(content, svg_name, base_tag, expected_suffix, force_bump):
+    """Bump SVG cache-buster without reverting an existing -vN suffix on the same day."""
+    escaped_name = re.escape(svg_name)
+    match = re.search(rf"{escaped_name}\?v=([^\"']+)", content)
+    if not match:
+        return content
+    current_tag = match.group(1)
+    has_expected_stars = bool(re.search(rf"{re.escape(expected_suffix)}(?!\d)", current_tag))
+    if not force_bump and has_expected_stars:
+        return content
+
+    existing_same_base = re.fullmatch(rf"{re.escape(base_tag)}(?:-v(\d+))?", current_tag)
+    if existing_same_base:
+        next_rev = int(existing_same_base.group(1) or 1) + 1
+        new_tag = f"{base_tag}-v{next_rev}"
+    else:
+        new_tag = base_tag
+
+    return re.sub(
+        rf"{escaped_name}\?v=[^\"']+",
+        f"{svg_name}?v={new_tag}",
+        content,
+    )
+
+
 def update_readme(metrics, metrics_changed, hero_changed, sponsors_changed):
     if not os.path.exists(README_PATH):
         print(f"Warning: {README_PATH} not found.")
@@ -261,11 +286,6 @@ def update_readme(metrics, metrics_changed, hero_changed, sponsors_changed):
         updated = re.sub(
             r"Star-Livediff%20\(\d+%E2%98%85\)",
             f"Star-Livediff%20({stars}%E2%98%85)",
-            updated,
-        )
-        updated = re.sub(
-            r"(\| \*\*Developer Productivity\*\* \| \*\*\[Livediff\][^\n]*\*\()\d+★(\)\* \|)",
-            rf"\g<1>{stars}★\g<2>",
             updated,
         )
         if forks is not None:
@@ -287,26 +307,11 @@ def update_readme(metrics, metrics_changed, hero_changed, sponsors_changed):
 
         today = datetime.now(timezone.utc).strftime("%Y%m%d")
         expected_suffix = f"livediff-{stars}"
-        version_tag = f"{today}-{expected_suffix}"
+        base_tag = f"{today}-{expected_suffix}"
 
-        if metrics_changed or not re.search(rf"github-metrics\.svg\?v=[^\"']*{expected_suffix}", updated):
-            updated = re.sub(
-                r'github-metrics\.svg\?v=[^"\']+',
-                f"github-metrics.svg?v={version_tag}",
-                updated,
-            )
-        if hero_changed or not re.search(rf"hero-banner\.svg\?v=[^\"']*{expected_suffix}", updated):
-            updated = re.sub(
-                r'hero-banner\.svg\?v=[^"\']+',
-                f"hero-banner.svg?v={version_tag}",
-                updated,
-            )
-        if sponsors_changed or not re.search(rf"github-sponsors-card\.svg\?v=[^\"']*{expected_suffix}", updated):
-            updated = re.sub(
-                r'github-sponsors-card\.svg\?v=[^"\']+',
-                f"github-sponsors-card.svg?v={version_tag}",
-                updated,
-            )
+        updated = bump_svg_version(updated, "github-metrics.svg", base_tag, expected_suffix, metrics_changed)
+        updated = bump_svg_version(updated, "hero-banner.svg", base_tag, expected_suffix, hero_changed)
+        updated = bump_svg_version(updated, "github-sponsors-card.svg", base_tag, expected_suffix, sponsors_changed)
 
     if updated != original:
         with open(README_PATH, "w", encoding="utf-8") as fh:

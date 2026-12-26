@@ -70,14 +70,12 @@
 
   <!-- Top Metadata Bar -->
   <g transform="translate(36, 26)" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" fill="#64748b">
-    <circle cx="4" cy="4" r="3" fill="#a855f7" class="status-pulse"/>
-    <text x="16" y="7" font-weight="500" fill="#94a3b8">hydra ecosystem</text>
-    <text x="120" y="7" fill="#334155">/</text>
-    <text x="134" y="7" fill="#64748b">node <tspan fill="#e2e8f0" font-weight="600">socket7</tspan></text>
-    <text x="215" y="7" fill="#334155">/</text>
-    <text x="229" y="7" fill="#64748b">paris, france</text>
-    <text x="310" y="7" fill="#334155">/</text>
-    <text x="324" y="7" fill="#38bdf8" font-weight="500">nis2 · ptes · zero-trust</text>
+    <circle cx="4" cy="4" r="3" fill="#38bdf8" class="status-pulse"/>
+    <text x="16" y="7" font-weight="500" fill="#e2e8f0">socket7</text>
+    <text x="65" y="7" fill="#334155">/</text>
+    <text x="79" y="7" fill="#64748b">paris, france</text>
+    <text x="150" y="7" fill="#334155">/</text>
+    <text x="164" y="7" fill="#38bdf8" font-weight="500">open-source · rust · ai security</text>
   </g>
 
   <!-- Left: EQUIDISTANT & PERFECTLY CENTERED Hydra Monolith Logo -->
@@ -125,7 +123,7 @@
   <!-- Middle: Identity & Focus -->
   <g transform="translate(225, 74)">
     <text x="0" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#38bdf8" letter-spacing="0.5">
-      Critical Infrastructure Cybersecurity · Adversarial AI Defense R&amp;D
+      Open-Source Maker · Rust &amp; Linux · Adversarial AI Security Architect
     </text>
     
     <text x="0" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="34" font-weight="600" fill="#f8fafc" letter-spacing="-0.5">
@@ -133,19 +131,19 @@
     </text>
 
     <text x="0" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#94a3b8">
-      Ex-CTO (18+ yrs) · Sorbonne University · Sovereign Systems &amp; AI Defense
+      Fractional CTO (18+ yrs) · Sorbonne University · Founder @ Nyxia
     </text>
 
     <!-- Subtle capability pills -->
     <g transform="translate(0, 106)" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5">
       <rect x="0" y="0" width="124" height="24" rx="4" fill="#0b1322" stroke="#1e293b" stroke-width="0.8"/>
-      <text x="12" y="16" fill="#7dd3fc" font-weight="500">Offensive AI &amp; MCP</text>
+      <text x="62" y="16" fill="#7dd3fc" font-weight="500" text-anchor="middle">Rust &amp; Open Source</text>
 
-      <rect x="132" y="0" width="108" height="24" rx="4" fill="#0b1322" stroke="#1e293b" stroke-width="0.8"/>
-      <text x="12" y="16" fill="#38bdf8" font-weight="500" transform="translate(132, 0)">Fractional CTO</text>
+      <rect x="134" y="0" width="136" height="24" rx="4" fill="#0b1322" stroke="#1e293b" stroke-width="0.8"/>
+      <text x="202" y="16" fill="#38bdf8" font-weight="500" text-anchor="middle">Adversarial AI Security</text>
 
-      <rect x="248" y="0" width="138" height="24" rx="4" fill="#130e22" stroke="#3b1d5c" stroke-width="0.8"/>
-      <text x="12" y="16" fill="#c084fc" font-weight="500" transform="translate(248, 0)">Rust &amp; Systems Core</text>
+      <rect x="280" y="0" width="98" height="24" rx="4" fill="#130e22" stroke="#3b1d5c" stroke-width="0.8"/>
+      <text x="329" y="16" fill="#c084fc" font-weight="500" text-anchor="middle">Fractional CTO</text>
     </g>
   </g>
 
