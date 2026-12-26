@@ -87,7 +87,7 @@
     <!-- Top Right Badges (Fine Flat Minimalist) -->
     <g transform="translate(632, -4)">
       <rect x="0" y="0" width="132" height="20" rx="3" fill="#08101e" stroke="#17253d" stroke-width="0.7"/>
-      <text x="10" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9" font-weight="500" fill="#7dd3fc">110 classified repos</text>
+      <text x="10" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9" font-weight="500" fill="#7dd3fc">121 classified repos</text>
 
       <rect x="142" y="0" width="122" height="20" rx="3" fill="#08101e" stroke="#17253d" stroke-width="0.7"/>
       <text x="152" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9" font-weight="500" fill="#38bdf8">18y CTO active</text>
@@ -101,7 +101,7 @@
   <g transform="translate(32, 60)">
     <!-- Column Title -->
     <text x="0" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="14" font-weight="700" fill="#ffffff">Activity &amp; Commit Velocity</text>
-    <text x="0" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" fill="#94a3b8">5,283 commits (5,149 private anonymized + 134 public)</text>
+    <text x="0" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" fill="#94a3b8">6,922 commits (6,607 private anonymized + 315 public)</text>
 
     <!-- Header Stats Pills -->
     <g transform="translate(300, -2)">
@@ -114,7 +114,7 @@
       <g transform="translate(98, 0)">
         <rect x="0" y="0" width="98" height="32" rx="3" fill="#080e1a" stroke="#131e33" stroke-width="0.7"/>
         <text x="8" y="13" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#94a3b8">Peak / day</text>
-        <text x="8" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5" fill="#7dd3fc" font-weight="600">198 commits</text>
+        <text x="8" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10.5" fill="#7dd3fc" font-weight="600">264 commits</text>
       </g>
     </g>
 
@@ -517,7 +517,7 @@
 
     <!-- Velocity Histogram Header -->
     <g transform="translate(0, 142)">
-      <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9" font-weight="500" fill="#94a3b8">Monthly commit trajectory (all 118 repositories)</text>
+      <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9" font-weight="500" fill="#94a3b8">Monthly commit trajectory (all 124 repositories)</text>
     </g>
 
     <!-- 12-Month Trajectory Histogram -->
@@ -525,81 +525,81 @@
       <line x1="10" y1="100" x2="495" y2="100" stroke="#1e3a5f" stroke-width="0.8"/>
 
       <g transform="translate(22, 0)">
-        <rect x="0" y="86" width="22" height="14" rx="2" fill="#034e6b"/>
-        <text x="11" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">142</text>
+        <rect x="0" y="95" width="22" height="5" rx="2" fill="#034e6b"/>
+        <text x="11" y="89" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">103</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Jan</text>
       </g>
 
       <g transform="translate(62, 0)">
-        <rect x="0" y="82" width="22" height="18" rx="2" fill="#034e6b"/>
-        <text x="11" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">185</text>
+        <rect x="0" y="52" width="22" height="48" rx="2" fill="#0284c7"/>
+        <text x="11" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#38bdf8" text-anchor="middle">894</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Feb</text>
       </g>
 
       <g transform="translate(102, 0)">
-        <rect x="0" y="79" width="22" height="21" rx="2" fill="#034e6b"/>
-        <text x="11" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">210</text>
+        <rect x="0" y="66" width="22" height="34" rx="2" fill="#0284c7"/>
+        <text x="11" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">637</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Mar</text>
       </g>
 
       <g transform="translate(142, 0)">
-        <rect x="0" y="71" width="22" height="29" rx="2" fill="#0284c7"/>
-        <text x="11" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">290</text>
+        <rect x="0" y="57" width="22" height="43" rx="2" fill="#0284c7"/>
+        <text x="11" y="51" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#38bdf8" text-anchor="middle">806</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Apr</text>
       </g>
 
-      <g transform="translate(182, 0)">
-        <rect x="0" y="69" width="22" height="31" rx="2" fill="#0284c7"/>
-        <text x="11" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">310</text>
-        <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">May</text>
+      <g class="peak-bar" transform="translate(182, 0)">
+        <rect x="0" y="8" width="22" height="92" rx="2" fill="url(#barGlow)"/>
+        <text x="11" y="2" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.5" font-weight="600" fill="#7dd3fc" text-anchor="middle">1,724</text>
+        <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" font-weight="600" fill="#38bdf8" text-anchor="middle">May</text>
       </g>
 
       <g transform="translate(222, 0)">
-        <rect x="0" y="75" width="22" height="25" rx="2" fill="#0284c7"/>
-        <text x="11" y="69" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">245</text>
+        <rect x="0" y="57" width="22" height="43" rx="2" fill="#0284c7"/>
+        <text x="11" y="51" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#38bdf8" text-anchor="middle">812</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Jun</text>
       </g>
 
       <g transform="translate(262, 0)">
-        <rect x="0" y="58" width="22" height="42" rx="2" fill="#0284c7"/>
-        <text x="11" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#38bdf8" text-anchor="middle">420</text>
+        <rect x="0" y="86" width="22" height="14" rx="2" fill="#034e6b"/>
+        <text x="11" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">267</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Jul</text>
       </g>
 
       <g transform="translate(302, 0)">
-        <rect x="0" y="32" width="22" height="68" rx="2" fill="#0284c7"/>
-        <text x="11" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#38bdf8" text-anchor="middle">680</text>
+        <rect x="0" y="97" width="22" height="3" rx="2" fill="#0e2238"/>
+        <text x="11" y="91" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">3</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Aug</text>
       </g>
 
-      <g class="peak-bar" transform="translate(342, 0)">
-        <rect x="0" y="8" width="22" height="92" rx="2" fill="url(#barGlow)"/>
-        <text x="11" y="2" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.5" font-weight="600" fill="#7dd3fc" text-anchor="middle">1,250</text>
-        <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" font-weight="600" fill="#38bdf8" text-anchor="middle">Sep</text>
+      <g transform="translate(342, 0)">
+        <rect x="0" y="32" width="22" height="68" rx="2" fill="#0284c7"/>
+        <text x="11" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#38bdf8" text-anchor="middle">1,266</text>
+        <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Sep</text>
       </g>
 
       <g transform="translate(382, 0)">
-        <rect x="0" y="20" width="22" height="80" rx="2" fill="#0284c7"/>
-        <text x="11" y="14" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#38bdf8" text-anchor="middle">980</text>
+        <rect x="0" y="82" width="22" height="18" rx="2" fill="#034e6b"/>
+        <text x="11" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">340</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Oct</text>
       </g>
 
       <g transform="translate(422, 0)">
-        <rect x="0" y="44" width="22" height="56" rx="2" fill="#0284c7"/>
-        <text x="11" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#38bdf8" text-anchor="middle">560</text>
+        <rect x="0" y="96" width="22" height="4" rx="2" fill="#0e2238"/>
+        <text x="11" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">58</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Nov</text>
       </g>
 
       <g transform="translate(462, 0)">
-        <rect x="0" y="36" width="22" height="64" rx="2" fill="#0284c7"/>
-        <text x="11" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#38bdf8" text-anchor="middle">641</text>
+        <rect x="0" y="97" width="22" height="3" rx="2" fill="#0e2238"/>
+        <text x="11" y="91" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8" text-anchor="middle">5</text>
         <text x="11" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#cbd5e1" text-anchor="middle">Dec</text>
       </g>
     </g>
 
     <!-- Legend Footer -->
     <g transform="translate(0, 305)" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.5" fill="#94a3b8">
-      <text x="0" y="8">Daily velocity: ~14.5 commits/day</text>
+      <text x="0" y="8">Daily velocity: ~19.0 commits/day</text>
       <g transform="translate(350, 0)">
         <text x="0" y="8">Less</text>
         <rect x="28" y="0" width="7" height="7" rx="1" fill="#0c121e"/>
@@ -625,7 +625,7 @@
     <g transform="translate(0, 46)">
       <!-- Rust -->
       <g>
-        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="500" fill="#f1f5f9">Rust (Ratatui, Livediff flagship 233★)</text>
+        <text x="0" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="500" fill="#f1f5f9">Rust (Ratatui, Livediff flagship 241★)</text>
         <text x="340" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="600" fill="#38bdf8" text-anchor="end">35%</text>
         <rect x="0" y="16" width="340" height="5" rx="1.5" fill="#0b101c"/>
         <rect x="0" y="16" width="119" height="5" rx="1.5" fill="#38bdf8"/>
@@ -667,7 +667,7 @@
     <!-- Classified Repositories Matrix Box -->
     <g transform="translate(0, 192)">
       <rect x="0" y="0" width="340" height="74" rx="4" fill="#070c17" stroke="#131e33" stroke-width="0.7"/>
-      <text x="12" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.5" font-weight="600" fill="#38bdf8">Classified enclaves (110 private repositories)</text>
+      <text x="12" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8.5" font-weight="600" fill="#38bdf8">Classified enclaves (121 private repositories)</text>
       
       <g font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="8" fill="#94a3b8">
         <text x="12" y="32">· [Restricted-01] Network recon &amp; C/C++ engine</text>
@@ -690,21 +690,21 @@
       <g transform="translate(0, 0)">
         <rect x="0" y="0" width="162" height="42" rx="3" fill="#070b14" stroke="#1e3a5f" stroke-width="0.7"/>
         <text x="10" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8">Flagship stars</text>
-        <text x="10" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" font-weight="700" fill="#38bdf8">★ 230+ (Livediff)</text>
+        <text x="10" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" font-weight="700" fill="#38bdf8">★ 241+ (Livediff)</text>
       </g>
 
       <!-- Tile 2 -->
       <g transform="translate(178, 0)">
         <rect x="0" y="0" width="162" height="42" rx="3" fill="#070b14" stroke="#1e3a5f" stroke-width="0.7"/>
         <text x="10" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8">Private repositories</text>
-        <text x="10" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" font-weight="700" fill="#f8fafc">110+ sanitized</text>
+        <text x="10" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" font-weight="700" fill="#f8fafc">121+ sanitized</text>
       </g>
 
       <!-- Tile 3 -->
       <g transform="translate(0, 48)">
         <rect x="0" y="0" width="162" height="42" rx="3" fill="#070b14" stroke="#1e3a5f" stroke-width="0.7"/>
         <text x="10" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="7.5" fill="#94a3b8">Lifetime commits</text>
-        <text x="10" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">5,713+ verified</text>
+        <text x="10" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">7,517+ verified</text>
       </g>
 
       <!-- Tile 4 -->

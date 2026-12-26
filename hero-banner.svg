@@ -155,20 +155,20 @@
     
     <g transform="translate(18, 24)">
       <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="500" fill="#64748b">Verified activity</text>
-      <text x="0" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="24" font-weight="600" fill="#f8fafc">5,713+</text>
+      <text x="0" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="24" font-weight="600" fill="#f8fafc">7,517+</text>
       <text x="0" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" fill="#94a3b8">total commits</text>
     </g>
 
     <g transform="translate(122, 24)">
       <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" font-weight="500" fill="#64748b">Flagship tool</text>
-      <text x="0" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="24" font-weight="600" fill="#38bdf8">233★</text>
+      <text x="0" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="24" font-weight="600" fill="#38bdf8">241★</text>
       <text x="0" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="10" fill="#94a3b8">Livediff (Rust)</text>
     </g>
 
     <line x1="18" y1="88" x2="210" y2="88" stroke="#172033" stroke-width="0.8"/>
 
     <g transform="translate(18, 110)" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="9.5" fill="#64748b">
-      <text x="0" y="0">110 private repos sanitized</text>
+      <text x="0" y="0">121 private repos sanitized</text>
       <text x="0" y="16">Advisory SLA &lt; 24h · Nyxia</text>
     </g>
   </g>
