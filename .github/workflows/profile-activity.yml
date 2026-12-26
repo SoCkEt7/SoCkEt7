@@ -10,6 +10,7 @@ on:
     paths-ignore:
       - "github-metrics.svg"
       - "hero-banner.svg"
+      - "github-sponsors-card.svg"
       - "buymeacoffee-card.svg"
 
 permissions:
@@ -38,8 +39,8 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          if [[ -n $(git status --porcelain github-metrics.svg hero-banner.svg buymeacoffee-card.svg README.md) ]]; then
-            git add github-metrics.svg hero-banner.svg buymeacoffee-card.svg README.md
+          if [[ -n $(git status --porcelain github-metrics.svg hero-banner.svg github-sponsors-card.svg buymeacoffee-card.svg README.md) ]]; then
+            git add github-metrics.svg hero-banner.svg github-sponsors-card.svg buymeacoffee-card.svg README.md
             git commit -m "chore(telemetry): update sovereign metrics & patronage dashboard [skip ci]"
             git push
           else

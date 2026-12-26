@@ -17,6 +17,7 @@ OWNER = "SoCkEt7"
 FLAGSHIP_REPO = "Livediff"
 METRICS_SVG_PATH = "github-metrics.svg"
 HERO_SVG_PATH = "hero-banner.svg"
+SPONSORS_SVG_PATH = "github-sponsors-card.svg"
 BMC_SVG_PATH = "buymeacoffee-card.svg"
 README_PATH = "README.md"
 TOKEN = os.environ.get("METRICS_TOKEN") or os.environ.get("GITHUB_TOKEN")
@@ -62,6 +63,8 @@ def fetch_live_metrics():
         "livediff_forks": None,
         "private_repos": None,
         "total_repos": None,
+        "goal_target": None,
+        "goal_percent": None,
     }
 
     # Direct GraphQL lookup (avoids pagination truncation across 100+ repos)
@@ -77,6 +80,12 @@ def fetch_live_metrics():
         }}
         allRepos: repositories(first: 1, affiliations: [OWNER], isFork: false) {{
           totalCount
+        }}
+        sponsorsListing {{
+          activeGoal {{
+            targetValue
+            percentComplete
+          }}
         }}
       }}
     }}
@@ -95,6 +104,11 @@ def fetch_live_metrics():
             metrics["private_repos"] = priv_count
         if isinstance(all_count, int) and all_count > 0:
             metrics["total_repos"] = all_count
+        goal = ((viewer.get("sponsorsListing") or {}).get("activeGoal")) or {}
+        if isinstance(goal.get("targetValue"), int) and goal["targetValue"] > 0:
+            metrics["goal_target"] = goal["targetValue"]
+        if isinstance(goal.get("percentComplete"), int) and goal["percentComplete"] >= 0:
+            metrics["goal_percent"] = goal["percentComplete"]
 
     # Direct public REST fallback for flagship repo stats (works without auth)
     if metrics["livediff_stars"] is None or metrics["livediff_forks"] is None:
@@ -189,7 +203,50 @@ def update_hero_svg(metrics):
     return write_xml_if_changed(HERO_SVG_PATH, original, updated)
 
 
-def update_readme(metrics, metrics_changed, hero_changed):
+def update_sponsors_svg(metrics):
+    if not os.path.exists(SPONSORS_SVG_PATH):
+        print(f"Warning: {SPONSORS_SVG_PATH} not found.")
+        return False
+
+    with open(SPONSORS_SVG_PATH, "r", encoding="utf-8") as fh:
+        original = fh.read()
+    updated = original
+
+    stars = metrics["livediff_stars"]
+    if stars is not None:
+        updated = re.sub(r"Livediff v3\.5\.0 \(\d+★\)", f"Livediff v3.5.0 ({stars}★)", updated)
+        updated = re.sub(r"Livediff \(\d+★\)", f"Livediff ({stars}★)", updated)
+
+    target = metrics["goal_target"]
+    pct = metrics["goal_percent"]
+    if target is not None and pct is not None:
+        clamped_pct = max(0, min(100, pct))
+        bar_width = max(8, round(868 * clamped_pct / 100))
+        updated = re.sub(
+            r"goal \$\d+/mo · \d+% funded",
+            f"goal ${target}/mo · {pct}% funded",
+            updated,
+        )
+        updated = re.sub(
+            r"ACTIVE GOAL · \$\d+/MO",
+            f"ACTIVE GOAL · ${target}/MO",
+            updated,
+        )
+        updated = re.sub(
+            r"\d+% of \$\d+/mo",
+            f"{pct}% of ${target}/mo",
+            updated,
+        )
+        updated = re.sub(
+            r'(<rect id="sponsors-goal-bar"[^>]*width=")\d+(")',
+            rf"\g<1>{bar_width}\g<2>",
+            updated,
+        )
+
+    return write_xml_if_changed(SPONSORS_SVG_PATH, original, updated)
+
+
+def update_readme(metrics, metrics_changed, hero_changed, sponsors_changed):
     if not os.path.exists(README_PATH):
         print(f"Warning: {README_PATH} not found.")
         return False
@@ -244,6 +301,12 @@ def update_readme(metrics, metrics_changed, hero_changed):
                 f"hero-banner.svg?v={version_tag}",
                 updated,
             )
+        if sponsors_changed or not re.search(rf"github-sponsors-card\.svg\?v=[^\"']*{expected_suffix}", updated):
+            updated = re.sub(
+                r'github-sponsors-card\.svg\?v=[^"\']+',
+                f"github-sponsors-card.svg?v={version_tag}",
+                updated,
+            )
 
     if updated != original:
         with open(README_PATH, "w", encoding="utf-8") as fh:
@@ -269,7 +332,8 @@ def main():
     print(f"Live telemetry fetched: {metrics}")
     metrics_changed = update_metrics_svg(metrics)
     hero_changed = update_hero_svg(metrics)
-    update_readme(metrics, metrics_changed, hero_changed)
+    sponsors_changed = update_sponsors_svg(metrics)
+    update_readme(metrics, metrics_changed, hero_changed, sponsors_changed)
     validate_bmc_card()
 
 

@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/sponsors/SoCkEt7"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?style=flat-square&logo=github-sponsors&logoColor=white&labelColor=060911" height="22" alt="Sponsor on GitHub" /></a>
   <a href="https://www.linkedin.com/in/antonin-nvh/"><img src="https://img.shields.io/badge/LinkedIn-antonin--nvh-0a66c2?style=flat-square&logo=linkedin&logoColor=white&labelColor=060911" height="22" alt="LinkedIn" /></a>
   <a href="mailto:antonin.nvh@gmail.com"><img src="https://img.shields.io/badge/Direct_Channel-SLA_%3C24h-38bdf8?style=flat-square&logo=gmail&logoColor=white&labelColor=060911" height="22" alt="Direct Inquiry" /></a>
   <a href="https://nyxia.fr"><img src="https://img.shields.io/badge/Security-Nyxia.fr-7dd3fc?style=flat-square&logo=shield&logoColor=black&labelColor=060911" height="22" alt="Nyxia Advisory" /></a>
@@ -38,23 +39,29 @@ cargo install livediff
   <a href="https://github.com/ratatui-org/awesome-ratatui"><img src="https://img.shields.io/badge/Featured-Awesome--Ratatui-0284c7?style=flat-square&logo=terminal&logoColor=white&labelColor=070a12" height="20" alt="Awesome-Ratatui" /></a>
 </p>
 
-> **Coming in `v3.5.0` (staging):** in-memory **Session History (`H`)**, **Live Command Supervision** (`livediff ./path -- <cmd>`), CI guardrails (`--fail-on-diff`, `--timeout`), `cargo-binstall`, and async highlighting for large diffs.
+> **Coming in `v3.5.0` (staging):** in-memory **Session History (`H`)**, **Live Command Supervision** (`livediff ./path -- <cmd>`), CI guardrails (`--fail-on-diff`, `--timeout`), `cargo-binstall`, and async highlighting for large diffs. — **[Sponsor on GitHub](https://github.com/sponsors/SoCkEt7)** to help ship v3.5.0 faster & unlock private tools.
 
 ---
 
-### ☕ Support & Sponsorship
+### 💖 Support & Sponsorship
 
-If my open-source work (like **[Livediff](https://github.com/SoCkEt7/Livediff)**) or security research helps your daily workflow, a coffee contribution is always appreciated to support independent R&D:
+If **[Livediff](https://github.com/SoCkEt7/Livediff)** or my other tools help your workflow, **GitHub Sponsors** directly funds dedicated hours to ship **`Livediff v3.5.0`** and polish private tools (**Kimsufi Monitor**, **OliLoop**, **Luna Network Monitor**, **Hedgehog Your Bets**) for open source:
+
+<p align="center">
+  <a href="https://github.com/sponsors/SoCkEt7">
+    <img src="github-sponsors-card.svg?v=20261226-livediff-241" width="100%" alt="GitHub Sponsors - Antonin Nivoche (@SoCkEt7)" />
+  </a>
+</p>
+
+<p align="left">
+  <a href="https://github.com/sponsors/SoCkEt7"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Become%20a%20Sponsor-ea4aaa?style=for-the-badge&logo=github-sponsors&logoColor=white" height="28" alt="GitHub Sponsors" /></a>
+  <a href="https://www.buymeacoffee.com/antoninnvh"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate%20%2F%20Monthly-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" height="28" alt="Buy Me A Coffee" /></a>
+</p>
 
 <p align="center">
   <a href="https://www.buymeacoffee.com/antoninnvh">
     <img src="buymeacoffee-card.svg?v=20260907-en-pure" width="100%" alt="Buy Me a Coffee Patronage Dashboard - Antonin Nivoche" />
   </a>
-</p>
-
-<p align="left">
-  <a href="https://www.buymeacoffee.com/antoninnvh"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate%20%2F%20Monthly-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" height="28" alt="Buy Me A Coffee" /></a>
-  <a href="https://github.com/sponsors/SoCkEt7"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Become%20a%20Sponsor-ea4aaa?style=for-the-badge&logo=github-sponsors&logoColor=white" height="28" alt="GitHub Sponsors" /></a>
 </p>
 
 ---
