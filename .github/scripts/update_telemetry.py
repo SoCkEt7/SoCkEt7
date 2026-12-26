@@ -1,155 +1,277 @@
 #!/usr/bin/env python3
 """
-Telemetry & Patronage Dashboard Auto-Updater
-Keeps github-metrics.svg KPIs (stars, repos, commits) and buymeacoffee-card.svg
-synchronized and validated with GitHub API & ecosystem standards.
+Telemetry & Patronage Dashboard Auto-Updater.
+Fetches live Livediff repository metrics directly (no pagination loss or
+stale hardcoded fallback) and keeps github-metrics.svg, hero-banner.svg,
+and README.md synchronized.
 """
 
+from datetime import datetime, timezone
+import json
 import os
 import re
-import json
 import urllib.request
 import xml.etree.ElementTree as ET
 
-USER = "SoCkEt7"
+OWNER = "SoCkEt7"
+FLAGSHIP_REPO = "Livediff"
 METRICS_SVG_PATH = "github-metrics.svg"
+HERO_SVG_PATH = "hero-banner.svg"
 BMC_SVG_PATH = "buymeacoffee-card.svg"
+README_PATH = "README.md"
 TOKEN = os.environ.get("METRICS_TOKEN") or os.environ.get("GITHUB_TOKEN")
 
-def fetch_graphql(query, variables=None):
+
+def fetch_graphql(query):
     if not TOKEN:
         return None
     req = urllib.request.Request("https://api.github.com/graphql")
-    req.add_header("User-Agent", "Telemetry-Updater/1.0")
+    req.add_header("User-Agent", "Telemetry-Updater/2.0")
     req.add_header("Authorization", f"Bearer {TOKEN}")
     req.add_header("Content-Type", "application/json")
-    payload = {"query": query}
-    if variables:
-        payload["variables"] = variables
-    req.data = json.dumps(payload).encode("utf-8")
+    req.data = json.dumps({"query": query}).encode("utf-8")
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return data.get("data")
-    except Exception as e:
-        print(f"GraphQL fetch error: {e}")
+            payload = json.loads(resp.read().decode("utf-8"))
+            if payload.get("errors"):
+                print(f"GraphQL errors: {payload['errors']}")
+            return payload.get("data")
+    except Exception as exc:
+        print(f"GraphQL fetch error: {exc}")
         return None
+
 
 def fetch_json(url):
     req = urllib.request.Request(url)
-    req.add_header("User-Agent", "Telemetry-Updater/1.0")
+    req.add_header("User-Agent", "Telemetry-Updater/2.0")
     req.add_header("Accept", "application/vnd.github.v3+json")
     if TOKEN:
         req.add_header("Authorization", f"Bearer {TOKEN}")
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
-    except Exception as e:
-        print(f"REST fetch error for {url}: {e}")
+    except Exception as exc:
+        print(f"REST fetch error for {url}: {exc}")
         return None
 
-def update_metrics():
-    if not os.path.exists(METRICS_SVG_PATH):
-        print(f"Error: {METRICS_SVG_PATH} not found.")
-        return
 
-    total_stars = 230
-    total_repos = 118
-    total_commits = 5713
-
-    # Attempt GraphQL inspection for all repositories (public + private)
-    gql_query = """
-    query {
-      viewer {
-        contributionsCollection {
-          totalCommitContributions
-          restrictedContributionsCount
-        }
-        repositories(first: 100, affiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER], isFork: false) {
-          totalCount
-          nodes {
-            stargazerCount
-          }
-        }
-      }
+def fetch_live_metrics():
+    """Return a dict of verified live metrics; missing keys remain None."""
+    metrics = {
+        "livediff_stars": None,
+        "livediff_forks": None,
+        "private_repos": None,
+        "total_repos": None,
     }
+
+    # Direct GraphQL lookup (avoids pagination truncation across 100+ repos)
+    gql_query = f"""
+    query {{
+      repository(owner: "{OWNER}", name: "{FLAGSHIP_REPO}") {{
+        stargazerCount
+        forkCount
+      }}
+      viewer {{
+        privateRepos: repositories(first: 1, affiliations: [OWNER], isFork: false, privacy: PRIVATE) {{
+          totalCount
+        }}
+        allRepos: repositories(first: 1, affiliations: [OWNER], isFork: false) {{
+          totalCount
+        }}
+      }}
+    }}
     """
     gql_data = fetch_graphql(gql_query)
-    if gql_data and "viewer" in gql_data:
-        viewer = gql_data["viewer"]
-        repo_data = viewer.get("repositories", {})
-        total_repos = max(total_repos, repo_data.get("totalCount", total_repos))
-        nodes = repo_data.get("nodes", [])
-        computed_stars = sum(n.get("stargazerCount", 0) for n in nodes)
-        if computed_stars > 0:
-            total_stars = max(total_stars, computed_stars)
+    if gql_data:
+        repo = gql_data.get("repository") or {}
+        if isinstance(repo.get("stargazerCount"), int):
+            metrics["livediff_stars"] = repo["stargazerCount"]
+        if isinstance(repo.get("forkCount"), int):
+            metrics["livediff_forks"] = repo["forkCount"]
+        viewer = gql_data.get("viewer") or {}
+        priv_count = (viewer.get("privateRepos") or {}).get("totalCount")
+        all_count = (viewer.get("allRepos") or {}).get("totalCount")
+        if isinstance(priv_count, int) and priv_count > 0:
+            metrics["private_repos"] = priv_count
+        if isinstance(all_count, int) and all_count > 0:
+            metrics["total_repos"] = all_count
 
-        contribs = viewer.get("contributionsCollection", {})
-        public_c = contribs.get("totalCommitContributions", 0)
-        private_c = contribs.get("restrictedContributionsCount", 0)
-        recent_commits = public_c + private_c
-        if recent_commits > 0:
-            total_commits = max(5713, 5713 + (recent_commits - 5283 if recent_commits > 5283 else 0))
-    else:
-        # Fallback to REST
-        repos_data = fetch_json(f"https://api.github.com/users/{USER}/repos?per_page=100")
-        if repos_data and isinstance(repos_data, list):
-            stars_sum = sum(r.get("stargazers_count", 0) for r in repos_data)
-            if stars_sum > 0:
-                total_stars = max(total_stars, stars_sum)
+    # Direct public REST fallback for flagship repo stats (works without auth)
+    if metrics["livediff_stars"] is None or metrics["livediff_forks"] is None:
+        rest_repo = fetch_json(f"https://api.github.com/repos/{OWNER}/{FLAGSHIP_REPO}")
+        if isinstance(rest_repo, dict):
+            if metrics["livediff_stars"] is None and isinstance(rest_repo.get("stargazers_count"), int):
+                metrics["livediff_stars"] = rest_repo["stargazers_count"]
+            if metrics["livediff_forks"] is None and isinstance(rest_repo.get("forks_count"), int):
+                metrics["livediff_forks"] = rest_repo["forks_count"]
 
-    print(f"Telemetry sync: {total_stars} stars, {total_repos} repos, {total_commits} commits.")
+    return metrics
 
-    with open(METRICS_SVG_PATH, "r", encoding="utf-8") as f:
-        svg_content = f.read()
 
-    # Update stars
-    svg_content = re.sub(
-        r'★\s*\d+\+\s*\(Livediff\)',
-        f'★ {total_stars}+ (Livediff)',
-        svg_content
-    )
-
-    # Update repos count
-    svg_content = re.sub(
-        r'\d+\+\s*Repositories',
-        f'{total_repos}+ Repositories',
-        svg_content
-    )
-
-    # Update verified commits
-    svg_content = re.sub(
-        r'[\d,]+\+\s*Verified',
-        f'{total_commits:,}+ Verified',
-        svg_content
-    )
-
-    # Verify XML well-formedness
+def write_xml_if_changed(path, original, updated):
+    if updated == original:
+        return False
     try:
-        ET.fromstring(svg_content)
-        with open(METRICS_SVG_PATH, "w", encoding="utf-8") as f:
-            f.write(svg_content)
-        print("github-metrics.svg successfully verified and synchronized.")
-    except Exception as e:
-        print(f"XML validation failed, keeping existing SVG intact: {e}")
+        ET.fromstring(updated)
+    except Exception as exc:
+        print(f"XML validation failed for {path}, keeping existing file intact: {exc}")
+        return False
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(updated)
+    print(f"Updated {path}.")
+    return True
+
+
+def update_metrics_svg(metrics):
+    if not os.path.exists(METRICS_SVG_PATH):
+        print(f"Warning: {METRICS_SVG_PATH} not found.")
+        return False
+
+    with open(METRICS_SVG_PATH, "r", encoding="utf-8") as fh:
+        original = fh.read()
+    updated = original
+
+    stars = metrics["livediff_stars"]
+    if stars is not None:
+        updated = re.sub(r"★\s*\d+\+?\s*\(Livediff\)", f"★ {stars} (Livediff)", updated)
+        updated = re.sub(
+            r"Rust \(Ratatui, Livediff flagship \d+★\)",
+            f"Rust (Ratatui, Livediff flagship {stars}★)",
+            updated,
+        )
+
+    private_repos = metrics["private_repos"]
+    if private_repos is not None:
+        updated = re.sub(r"\d+ classified repos", f"{private_repos} classified repos", updated)
+        updated = re.sub(
+            r"Classified enclaves \(\d+ private repositories\)",
+            f"Classified enclaves ({private_repos} private repositories)",
+            updated,
+        )
+        updated = re.sub(r"\d+\+ sanitized", f"{private_repos}+ sanitized", updated)
+
+    total_repos = metrics["total_repos"]
+    if total_repos is not None:
+        updated = re.sub(
+            r"Monthly commit trajectory \(all \d+ repositories\)",
+            f"Monthly commit trajectory (all {total_repos} repositories)",
+            updated,
+        )
+
+    return write_xml_if_changed(METRICS_SVG_PATH, original, updated)
+
+
+def update_hero_svg(metrics):
+    if not os.path.exists(HERO_SVG_PATH):
+        print(f"Warning: {HERO_SVG_PATH} not found.")
+        return False
+
+    with open(HERO_SVG_PATH, "r", encoding="utf-8") as fh:
+        original = fh.read()
+    updated = original
+
+    stars = metrics["livediff_stars"]
+    if stars is not None:
+        updated = re.sub(
+            r"(<text[^>]*>)\d+★(</text>\s*<text[^>]*>Livediff \(Rust\)</text>)",
+            rf"\g<1>{stars}★\g<2>",
+            updated,
+        )
+
+    private_repos = metrics["private_repos"]
+    if private_repos is not None:
+        updated = re.sub(
+            r"\d+ private repos sanitized",
+            f"{private_repos} private repos sanitized",
+            updated,
+        )
+
+    return write_xml_if_changed(HERO_SVG_PATH, original, updated)
+
+
+def update_readme(metrics, metrics_changed, hero_changed):
+    if not os.path.exists(README_PATH):
+        print(f"Warning: {README_PATH} not found.")
+        return False
+
+    with open(README_PATH, "r", encoding="utf-8") as fh:
+        original = fh.read()
+    updated = original
+
+    stars = metrics["livediff_stars"]
+    forks = metrics["livediff_forks"]
+    if stars is not None:
+        updated = re.sub(
+            r"Star-Livediff%20\(\d+%E2%98%85\)",
+            f"Star-Livediff%20({stars}%E2%98%85)",
+            updated,
+        )
+        updated = re.sub(
+            r"(\| \*\*Developer Productivity\*\* \| \*\*\[Livediff\][^\n]*\*\()\d+★(\)\* \|)",
+            rf"\g<1>{stars}★\g<2>",
+            updated,
+        )
+        if forks is not None:
+            updated = re.sub(
+                r"\[Livediff \(\d+★ · \d+ forks\)\]",
+                f"[Livediff ({stars}★ · {forks} forks)]",
+                updated,
+            )
+            updated = re.sub(
+                r"GitHub-\d+%20stars%20%C2%B7%20\d+%20forks",
+                f"GitHub-{stars}%20stars%20%C2%B7%20{forks}%20forks",
+                updated,
+            )
+            updated = re.sub(
+                r'alt="Livediff: \d+ stars and \d+ forks"',
+                f'alt="Livediff: {stars} stars and {forks} forks"',
+                updated,
+            )
+
+        today = datetime.now(timezone.utc).strftime("%Y%m%d")
+        expected_suffix = f"livediff-{stars}"
+        version_tag = f"{today}-{expected_suffix}"
+
+        if metrics_changed or not re.search(rf"github-metrics\.svg\?v=[^\"']*{expected_suffix}", updated):
+            updated = re.sub(
+                r'github-metrics\.svg\?v=[^"\']+',
+                f"github-metrics.svg?v={version_tag}",
+                updated,
+            )
+        if hero_changed or not re.search(rf"hero-banner\.svg\?v=[^\"']*{expected_suffix}", updated):
+            updated = re.sub(
+                r'hero-banner\.svg\?v=[^"\']+',
+                f"hero-banner.svg?v={version_tag}",
+                updated,
+            )
+
+    if updated != original:
+        with open(README_PATH, "w", encoding="utf-8") as fh:
+            fh.write(updated)
+        print(f"Updated {README_PATH}.")
+        return True
+    return False
+
 
 def validate_bmc_card():
     if not os.path.exists(BMC_SVG_PATH):
         print(f"Warning: {BMC_SVG_PATH} not found.")
         return
-
-    with open(BMC_SVG_PATH, "r", encoding="utf-8") as f:
-        bmc_content = f.read()
-
     try:
-        ET.fromstring(bmc_content)
-        print("buymeacoffee-card.svg successfully verified.")
-    except Exception as e:
-        print(f"buymeacoffee-card.svg XML validation error: {e}")
+        ET.parse(BMC_SVG_PATH)
+        print(f"{BMC_SVG_PATH} successfully verified.")
+    except Exception as exc:
+        print(f"{BMC_SVG_PATH} XML validation error: {exc}")
+
 
 def main():
-    update_metrics()
+    metrics = fetch_live_metrics()
+    print(f"Live telemetry fetched: {metrics}")
+    metrics_changed = update_metrics_svg(metrics)
+    hero_changed = update_hero_svg(metrics)
+    update_readme(metrics, metrics_changed, hero_changed)
     validate_bmc_card()
+
 
 if __name__ == "__main__":
     main()
